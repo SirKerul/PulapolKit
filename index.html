@@ -753,8 +753,21 @@
 
             try {
                 const pwHash = await sha256Hex(`pulapol_pw_${password}`);
-                const userRes = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`);
-                const existing = await userRes.json();
+                let existing = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`)).json();
+
+                // Carian sandaran jika userKey di Firebase guna format berbeza (contoh: huruf besar)
+                if (!existing && authMode === 'login') {
+                    const allUsers = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users.json`)).json();
+                    if (allUsers) {
+                        const targetLower = username.toLowerCase();
+                        existing = Object.values(allUsers).find(u =>
+                            u && (
+                                String(u.username || '').trim().toLowerCase() === targetLower ||
+                                String(u.userKey || '').trim().toLowerCase() === userKey
+                            )
+                        ) || null;
+                    }
+                }
 
                 if (authMode === 'register') {
                     // Sekat data berganda di backend
@@ -793,7 +806,12 @@
                         showGateAlert('Akaun tidak dijumpai. Sila daftar dahulu.');
                         return;
                     }
-                    const isPasswordValid = existing.passwordHash === pwHash || existing.plainPassword === password;
+                    const storedPw = existing.password !== undefined ? String(existing.password).trim() : null;
+                    const storedPlain = existing.plainPassword !== undefined ? String(existing.plainPassword).trim() : null;
+                    const isPasswordValid =
+                        existing.passwordHash === pwHash ||
+                        (storedPlain !== null && storedPlain === password) ||
+                        (storedPw !== null && storedPw === password);
                     if (!isPasswordValid) {
                         showGateAlert('Password tidak tepat.');
                         return;
