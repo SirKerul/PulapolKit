@@ -41,12 +41,8 @@
     </script>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
-        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        .fade-in { animation: fadeIn 0.28s ease-out forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-        }
         .spinner {
             border: 2px solid rgba(255,255,255,0.3);
             border-radius: 50%;
@@ -57,6 +53,8 @@
             display: inline-block;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
@@ -66,69 +64,69 @@
     ================================================================== -->
     <div id="auth-gate" class="min-h-screen flex flex-col lg:flex-row bg-[#f8fafc]">
         <!-- Panel Kiri: Hero Visual Korporat dengan PDABBG.png -->
-        <div class="relative lg:w-[56%] bg-[#070b14] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-14 overflow-hidden" style="background-image: linear-gradient(135deg, rgba(7, 11, 20, 0.82) 0%, rgba(15, 23, 42, 0.88) 100%), url('PDABBG.png'); background-size: cover; background-position: center;">
+        <div class="relative lg:w-[55%] xl:w-[58%] bg-[#070b14] text-white flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden" style="background-image: linear-gradient(135deg, rgba(7, 11, 20, 0.84) 0%, rgba(15, 23, 42, 0.90) 100%), url('PDABBG.png'); background-size: cover; background-position: center;">
             <!-- Header Jenama -->
             <div class="relative z-10 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-lg flex items-center justify-center shrink-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 shadow-lg flex items-center justify-center shrink-0">
                     <img src="PDAB.png" alt="Logo PDAB" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                     <i data-lucide="shield-check" class="w-6 h-6 text-police-900 hidden"></i>
                 </div>
                 <div>
-                    <div class="text-[11px] font-bold uppercase tracking-widest text-blue-400">Sistem Bersepadu</div>
-                    <div class="text-lg font-extrabold tracking-tight text-white">PULAPOL KIT &bull; PDAB</div>
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-blue-400">Sistem Bersepadu</div>
+                    <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">PULAPOL KIT &bull; PDAB</div>
                 </div>
             </div>
 
             <!-- Kandungan Utama Hero -->
-            <div class="relative z-10 my-10 lg:my-0 max-w-xl">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-6">
+            <div class="relative z-10 my-7 lg:my-0 max-w-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-200 text-[11px] sm:text-xs font-semibold mb-4 sm:mb-6">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Portal Operasi Desktop &bull; Firebase Realtime Aktif
+                    Portal Operasi &bull; Firebase Realtime Aktif
                 </div>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
                     Pengurusan Kehadiran, Ujian &amp; Laporan Rasmi PULAPOL
                 </h1>
-                <p class="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                <p class="mt-3 sm:mt-5 text-xs sm:text-base text-slate-300 leading-relaxed">
                     Platform operasi berpusat untuk mengurus pendaftaran rakyat, permohonan kemasukan PULAPOL, rekod kehadiran digital, ujian kefahaman bersepadu serta pengesahan laporan kes secara masa nyata.
                 </p>
 
                 <!-- 3 Kad Ringkasan Modul -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-8">
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center mb-2.5">
-                            <i data-lucide="clock" class="w-4 h-4"></i>
+                <div class="grid grid-cols-3 gap-2 sm:gap-3.5 mt-5 sm:mt-8">
+                    <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center mb-2">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         </div>
-                        <div class="text-xs font-bold text-white">Kehadiran Digital</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">Analisis &amp; carta pai</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-white leading-tight">Kehadiran</div>
+                        <div class="hidden sm:block text-[11px] text-slate-400 mt-0.5">Analisis &amp; carta pai</div>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-2.5">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-2">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         </div>
-                        <div class="text-xs font-bold text-white">Aktiviti Report Kes</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">Semakan &amp; pengesahan</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-white leading-tight">Report Kes</div>
+                        <div class="hidden sm:block text-[11px] text-slate-400 mt-0.5">Semakan &amp; pengesahan</div>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center mb-2.5">
-                            <i data-lucide="award" class="w-4 h-4"></i>
+                    <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center mb-2">
+                            <i data-lucide="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         </div>
-                        <div class="text-xs font-bold text-white">Ujian &amp; Penilaian</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">Skema &amp; markah automatik</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-white leading-tight">Ujian</div>
+                        <div class="hidden sm:block text-[11px] text-slate-400 mt-0.5">Skema &amp; markah automatik</div>
                     </div>
                 </div>
             </div>
 
             <!-- Footer Kiri -->
-            <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-5">
+            <div class="relative z-10 hidden sm:flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-5">
                 <span>&copy; 2027 Bahagian PDAB &bull; PULAPOL KIT</span>
-                <span class="font-mono text-[11px] text-slate-500">Desktop Portal Edition (Secured)</span>
+                <span class="font-mono text-[11px] text-slate-500">Desktop &amp; Mobile Edition</span>
             </div>
         </div>
 
         <!-- Panel Kanan: Borang Daftar & Log Masuk -->
-        <div class="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-[#f4f6fb]">
-            <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-9 fade-in">
-                <div class="mb-6">
+        <div class="flex-1 flex items-center justify-center p-5 sm:p-10 lg:p-14 bg-[#f4f6fb]">
+            <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-6 sm:p-9 fade-in">
+                <div class="mb-5">
                     <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Akses Akaun</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">Daftar akaun baharu atau log masuk menggunakan username dan kata laluan anda.</p>
                 </div>
@@ -148,14 +146,14 @@
                 <form id="auth-form" class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
-                        <input type="text" id="username" required minlength="3" maxlength="50" placeholder="Masukkan username anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 focus:outline-none transition">
+                        <input type="text" id="username" required placeholder="Masukkan username anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 focus:outline-none transition">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Laluan</label>
                         <div class="relative">
-                            <input type="password" id="password" required minlength="6" maxlength="100" placeholder="Minimum 6 aksara" class="w-full px-4 py-3 pr-10 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 focus:outline-none transition">
-                            <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                            <input type="password" id="password" required minlength="6" placeholder="Minimum 6 aksara" class="w-full px-4 py-3 pr-10 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 focus:outline-none transition">
+                            <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
                                 <i data-lucide="eye" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -164,7 +162,7 @@
                     <!-- Muat naik IC (Hanya untuk Daftar) -->
                     <div id="ic-upload-group" class="space-y-2">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Gambar IC (ABRP Mobile)</label>
-                        <input type="file" id="ic-file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer border border-slate-200 rounded-xl p-1.5 bg-slate-50/50">
+                        <input type="file" id="ic-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer border border-slate-200 rounded-xl p-1.5 bg-slate-50/50">
                         <div id="ic-preview-wrap" class="hidden pt-1">
                             <img id="ic-preview" src="" alt="Pratonton IC" class="w-full h-36 object-cover rounded-xl border border-slate-200">
                         </div>
@@ -174,7 +172,7 @@
                     <div id="remember-me-group" class="hidden flex items-center justify-between pt-1">
                         <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
                             <input type="checkbox" id="remember-me" class="w-4 h-4 rounded accent-blue-600">
-                            <span>Kekal log masuk pada sesi tab ini</span>
+                            <span>Kekal log masuk pada pelayar ini</span>
                         </label>
                     </div>
 
@@ -188,22 +186,30 @@
     </div>
 
     <!-- =================================================================
-         PAPARAN UTAMA DASHBOARD DESKTOP (SIDEBAR KIRI KORPORAT)
+         PAPARAN UTAMA DASHBOARD (DESKTOP SIDEBAR + MOBILE DRAWER)
     ================================================================== -->
     <div id="app-shell" class="hidden min-h-screen flex bg-[#f4f6fb]">
-        <!-- Sidebar Kiri Gelap (Desktop) -->
-        <aside class="w-64 bg-[#0b1120] text-slate-300 flex flex-col justify-between shrink-0 sticky top-0 h-screen border-r border-slate-800/80 z-30 shadow-xl">
+        <!-- Overlay Gelap untuk Mobile Sidebar -->
+        <div id="sidebar-overlay" class="hidden fixed inset-0 z-30 bg-slate-950/60 lg:hidden backdrop-blur-sm"></div>
+
+        <!-- Sidebar Kiri Gelap (Desktop & Drawer Mobile) -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0b1120] text-slate-300 flex flex-col justify-between shrink-0 border-r border-slate-800/80 shadow-xl transition-transform duration-200 -translate-x-full lg:translate-x-0">
             <div class="flex flex-col overflow-y-auto">
                 <!-- Logo & Jenama di Sidebar -->
-                <div class="px-5 py-5 flex items-center gap-3 border-b border-slate-800/80" style="background-image: linear-gradient(rgba(11, 17, 32, 0.78), rgba(11, 17, 32, 0.90)), url('PDABBG.png'); background-size: cover; background-position: center;">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/30 flex items-center justify-center shadow-inner overflow-hidden p-1 shrink-0">
-                        <img src="PDAB.png" alt="Logo PDAB" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-gold-400 hidden"></i>
+                <div class="px-5 py-5 flex items-center justify-between gap-3 border-b border-slate-800/80" style="background-image: linear-gradient(rgba(11, 17, 32, 0.78), rgba(11, 17, 32, 0.90)), url('PDABBG.png'); background-size: cover; background-position: center;">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/30 flex items-center justify-center shadow-inner overflow-hidden p-1 shrink-0">
+                            <img src="PDAB.png" alt="Logo PDAB" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-gold-400 hidden"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-sm text-white tracking-tight truncate">PULAPOL KIT</div>
+                            <div class="text-[11px] text-slate-400 truncate">Sistem Operasi PDAB</div>
+                        </div>
                     </div>
-                    <div class="min-w-0">
-                        <div class="font-extrabold text-sm text-white tracking-tight truncate">PULAPOL KIT</div>
-                        <div class="text-[11px] text-slate-400 truncate">Sistem Operasi Desktop</div>
-                    </div>
+                    <button type="button" id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
                 </div>
 
                 <!-- Kumpulan Menu Utama -->
@@ -247,7 +253,7 @@
                         <i data-lucide="user" class="w-4 h-4"></i>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div id="nav-user-name" class="text-sm font-bold text-white truncate flex items-center gap-1.5">Pengguna</div>
+                        <div id="nav-user-name" class="text-sm font-bold text-white truncate">Pengguna</div>
                         <div id="nav-role-badges" class="flex flex-wrap gap-1 mt-0.5"></div>
                     </div>
                 </div>
@@ -261,13 +267,18 @@
         <!-- Kawasan Kandungan Utama (Kanan) -->
         <div class="flex-1 flex flex-col min-w-0">
             <!-- Top Header Bar Putih Korporat -->
-            <header class="bg-white border-b border-slate-200/80 h-16 px-6 lg:px-8 flex items-center justify-between sticky top-0 z-20 shadow-sm">
-                <div>
-                    <h1 id="topbar-title" class="text-lg font-extrabold text-slate-900 leading-tight">PULAPOL KIT</h1>
-                    <p id="topbar-subtitle" class="text-xs text-slate-500">Portal Korporat Pusat Latihan Polis</p>
+            <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-20 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" id="open-sidebar-btn" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 shrink-0">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h1 id="topbar-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight truncate">PULAPOL KIT</h1>
+                        <p id="topbar-subtitle" class="text-[11px] sm:text-xs text-slate-500 truncate">Portal Korporat Pusat Latihan Polis</p>
+                    </div>
                 </div>
-                <div class="flex items-center gap-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         Firebase Realtime
                     </div>
@@ -275,54 +286,54 @@
             </header>
 
             <!-- Notifikasi Toast -->
-            <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-police-900 text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 text-sm font-medium flex items-center gap-2.5 fade-in">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <div id="toast" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-50 bg-police-900 text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 text-sm font-medium flex items-center gap-2.5 fade-in">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
                 <span id="toast-text">Berjaya disimpan.</span>
             </div>
 
-            <main class="flex-1 w-full max-w-7xl mx-auto px-6 lg:px-8 py-6">
+            <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
 
             <!-- =========================================================
                  SEKSYEN 1: RAKYAT (Borang Pendaftaran Subjektif PULAPOL)
             ========================================================== -->
             <section id="section-rakyat" class="app-section hidden fade-in">
-                <div class="mb-6">
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Seksyen Rakyat — Permohonan PULAPOL</h2>
-                    <p class="text-sm text-slate-500 mt-1">Lengkapkan borang permohonan secara subjektif. Nama anda disegerakkan secara automatik dengan sistem log masuk.</p>
+                <div class="mb-5">
+                    <h2 class="text-lg sm:text-2xl font-bold text-slate-900">Seksyen Rakyat — Permohonan PULAPOL</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Lengkapkan borang permohonan secara subjektif. Nama anda disegerakkan secara automatik dengan sistem log masuk.</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
                     <!-- Borang Permohonan -->
-                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                             <h3 class="font-bold text-slate-900">Borang Pendaftaran ke PULAPOL</h3>
                             <span id="rakyat-app-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Belum Dihantar</span>
                         </div>
                         <form id="rakyat-app-form" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">1. Kenapa anda berminat untuk menyertai PULAPOL?</label>
-                                <textarea id="q-minat" rows="3" maxlength="1000" required placeholder="Nyatakan motivasi dan tujuan utama anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
+                                <textarea id="q-minat" rows="3" required placeholder="Nyatakan motivasi dan tujuan utama anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">2. Apakah pengalaman atau kemahiran yang boleh anda sumbangkan?</label>
-                                <textarea id="q-kemahiran" rows="3" maxlength="1000" required placeholder="Contoh: kepimpinan, komunikasi, disiplin, aktiviti komuniti..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
+                                <textarea id="q-kemahiran" rows="3" required placeholder="Contoh: kepimpinan, komunikasi, disiplin, aktiviti komuniti..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">3. Bagaimana anda menangani tekanan atau situasi mencabar semasa bertugas?</label>
-                                <textarea id="q-tekanan" rows="3" maxlength="1000" required placeholder="Terangkan pendekatan anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
+                                <textarea id="q-tekanan" rows="3" required placeholder="Terangkan pendekatan anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">4. Apakah nilai integriti paling penting bagi seorang anggota polis pada pandangan anda?</label>
-                                <textarea id="q-integriti" rows="3" maxlength="1000" required placeholder="Berikan huraian ringkas..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
+                                <textarea id="q-integriti" rows="3" required placeholder="Berikan huraian ringkas..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none"></textarea>
                             </div>
-                            <button type="submit" id="rakyat-app-submit" class="py-3 px-6 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm transition">
+                            <button type="submit" id="rakyat-app-submit" class="w-full sm:w-auto py-3 px-6 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm transition">
                                 Hantar Borang Permohonan
                             </button>
                         </form>
                     </div>
 
                     <!-- Status Akaun & IC -->
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 h-fit space-y-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 h-fit space-y-4">
                         <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Status Akaun &amp; Permohonan</h3>
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-1.5">
                             <div><span class="text-slate-500">Username:</span> <b id="rakyat-status-user">-</b></div>
@@ -342,38 +353,38 @@
                  SEKSYEN 2: PULAPOL (Kehadiran, Ujian, Aktiviti Report Kes)
             ========================================================== -->
             <section id="section-pulapol" class="app-section hidden fade-in">
-                <div class="mb-6">
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Seksyen PULAPOL</h2>
-                    <p class="text-sm text-slate-500 mt-1">Akses kehadiran digital, ujian penilaian (apabila dibuka pegawai) dan laporan kes aktiviti.</p>
+                <div class="mb-5">
+                    <h2 class="text-lg sm:text-2xl font-bold text-slate-900">Seksyen PULAPOL</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Akses kehadiran digital, ujian penilaian (apabila dibuka pegawai) dan laporan kes aktiviti.</p>
                 </div>
 
-                <!-- Sub-tab PULAPOL -->
-                <div class="flex flex-wrap gap-2 mb-6">
-                    <button type="button" data-ptab="kehadiran" class="pulapol-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white">Kehadiran PULAPOL</button>
-                    <button type="button" data-ptab="ujian" class="pulapol-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Ujian PULAPOL</button>
-                    <button type="button" data-ptab="report" class="pulapol-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Aktiviti Report Kes</button>
+                <!-- Sub-tab PULAPOL (Skrol mendatar di telefon) -->
+                <div class="flex items-center gap-2 mb-5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap">
+                    <button type="button" data-ptab="kehadiran" class="pulapol-subtab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white">Kehadiran PULAPOL</button>
+                    <button type="button" data-ptab="ujian" class="pulapol-subtab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Ujian PULAPOL</button>
+                    <button type="button" data-ptab="report" class="pulapol-subtab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Aktiviti Report Kes</button>
                 </div>
 
                 <!-- Sub 1: Kehadiran PULAPOL -->
                 <div id="ptab-kehadiran" class="pulapol-panel">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div>
                                 <h3 class="font-bold text-slate-900">Rekod Kehadiran Digital</h3>
                                 <p class="text-xs text-slate-500">Klik butang untuk mengesahkan kehadiran sesi latihan anda.</p>
                             </div>
-                            <button type="button" id="checkin-btn" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center gap-2">
+                            <button type="button" id="checkin-btn" class="w-full sm:w-auto justify-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center gap-2">
                                 <i data-lucide="check-circle" class="w-4 h-4"></i> Rekod Kehadiran
                             </button>
                         </div>
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm">
+                            <table class="w-full text-left text-sm min-w-[520px]">
                                 <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                                     <tr>
-                                        <th class="px-5 py-3">Username</th>
-                                        <th class="px-5 py-3">Tarikh &amp; Masa</th>
-                                        <th class="px-5 py-3">Status</th>
-                                        <th class="px-5 py-3 text-right">Tindakan</th>
+                                        <th class="px-4 sm:px-5 py-3">Username</th>
+                                        <th class="px-4 sm:px-5 py-3">Tarikh &amp; Masa</th>
+                                        <th class="px-4 sm:px-5 py-3">Status</th>
+                                        <th class="px-4 sm:px-5 py-3 text-right">Tindakan</th>
                                     </tr>
                                 </thead>
                                 <tbody id="attendance-list" class="divide-y divide-slate-100"></tbody>
@@ -384,27 +395,27 @@
 
                 <!-- Sub 2: Ujian PULAPOL (Dikunci sehingga pegawai hantar set ujian) -->
                 <div id="ptab-ujian" class="pulapol-panel hidden">
-                    <div id="quiz-locked-banner" class="bg-amber-50 border border-amber-200 rounded-2xl p-6 max-w-2xl flex items-start gap-3">
+                    <div id="quiz-locked-banner" class="bg-amber-50 border border-amber-200 rounded-2xl p-5 sm:p-6 max-w-2xl flex items-start gap-3">
                         <i data-lucide="lock" class="w-6 h-6 text-amber-600 shrink-0 mt-0.5"></i>
                         <div>
                             <h3 class="font-bold text-amber-900">Ujian PULAPOL Sedang Dikunci</h3>
-                            <p class="text-sm text-amber-700 mt-1">Set soalan ujian belum dihantar atau dibuka oleh pihak Pengurusan. Sila semak semula selepas pegawai mengaktifkan set ujian.</p>
+                            <p class="text-xs sm:text-sm text-amber-700 mt-1">Set soalan ujian belum dihantar atau dibuka oleh pihak Pengurusan. Sila semak semula selepas pegawai mengaktifkan set ujian.</p>
                         </div>
                     </div>
-                    <div id="quiz-active-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-2xl">
+                    <div id="quiz-active-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 max-w-2xl">
                         <h3 id="quiz-active-title" class="font-bold text-slate-900 mb-4">Ujian Kefahaman PULAPOL</h3>
                         <form id="quiz-form" class="space-y-5">
                             <div id="quiz-questions-container" class="space-y-5"></div>
-                            <button type="submit" class="py-2.5 px-5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm">Hantar Ujian</button>
+                            <button type="submit" class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm">Hantar Ujian</button>
                         </form>
                         <div id="quiz-result" class="hidden mt-5 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm font-semibold text-police-900"></div>
                     </div>
                 </div>
 
-                <!-- Sub 4: Aktiviti Report Kes -->
+                <!-- Sub 3: Aktiviti Report Kes -->
                 <div id="ptab-report" class="pulapol-panel hidden">
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <form id="report-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 h-fit">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+                        <form id="report-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 h-fit">
                             <h3 class="font-bold text-slate-900">Hantar Aktiviti Report Kes</h3>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nama (Auto Sync)</label>
@@ -422,15 +433,15 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Pegawai Incharge</label>
-                                <input type="text" id="report-incharge" maxlength="100" required placeholder="Nama pegawai bertugas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <input type="text" id="report-incharge" required placeholder="Nama pegawai bertugas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Ringkasan Kes</label>
-                                <textarea id="report-notes" rows="4" maxlength="2000" required placeholder="Nyatakan ringkasan kes dan tindakan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                                <textarea id="report-notes" rows="4" required placeholder="Nyatakan ringkasan kes dan tindakan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
                             </div>
                             <button type="submit" class="w-full py-2.5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm">Hantar Report Kes</button>
                         </form>
-                        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
                             <h3 class="font-bold text-slate-900 mb-4">Senarai Aktiviti Report Kes</h3>
                             <div id="report-list" class="space-y-3"></div>
                         </div>
@@ -442,54 +453,54 @@
                  SEKSYEN 3: PENGURUSAN
             ========================================================== -->
             <section id="section-pengurusan" class="app-section hidden fade-in">
-                <div class="mb-6">
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Seksyen Pengurusan</h2>
-                    <p class="text-sm text-slate-500 mt-1">Kawalan kelulusan rakyat, tambah anggota, semakan borang, analisis ujian dan pengesahan report kes.</p>
+                <div class="mb-5">
+                    <h2 class="text-lg sm:text-2xl font-bold text-slate-900">Seksyen Pengurusan</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Kawalan kelulusan rakyat, tambah anggota, semakan borang, analisis ujian dan pengesahan report kes.</p>
                 </div>
 
-                <!-- Sub-tab Pengurusan -->
-                <div class="flex flex-wrap gap-2 mb-6">
-                    <button type="button" data-mtab="rakyat" class="mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white">Pendaftaran Rakyat</button>
-                    <button type="button" data-mtab="anggota" class="mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Tambahkan Anggota</button>
-                    <button type="button" data-mtab="borang" class="mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Kelulusan Borang Daftar</button>
-                    <button type="button" data-mtab="kehadiran" class="mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Analisis Kehadiran</button>
-                    <button type="button" data-mtab="ujian" class="mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Ujian PULAPOL Markah Analisis</button>
-                    <button type="button" data-mtab="report" class="mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Pengesahan Aktiviti Report Kes</button>
+                <!-- Sub-tab Pengurusan (Skrol mendatar di telefon) -->
+                <div class="flex items-center gap-2 mb-5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap">
+                    <button type="button" data-mtab="rakyat" class="mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white">Pendaftaran Rakyat</button>
+                    <button type="button" data-mtab="anggota" class="mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Tambahkan Anggota</button>
+                    <button type="button" data-mtab="borang" class="mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Kelulusan Borang Daftar</button>
+                    <button type="button" data-mtab="kehadiran" class="mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Analisis Kehadiran</button>
+                    <button type="button" data-mtab="ujian" class="mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Ujian PULAPOL Markah Analisis</button>
+                    <button type="button" data-mtab="report" class="mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600">Pengesahan Aktiviti Report Kes</button>
                 </div>
 
-                <!-- Mgmt 1: Pendaftaran Rakyat -->
-                <div id="mtab-rakyat" class="mgmt-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <!-- Mgmt 1: Pendaftaran Rakyat (Semakan IC & Role 2-in-1) -->
+                <div id="mtab-rakyat" class="mgmt-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
                     <h3 class="font-bold text-slate-900 mb-4">Semakan Pendaftaran Rakyat &amp; Tetapan Role</h3>
                     <div id="mgmt-users-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- Mgmt 2: Tambahkan Anggota -->
-                <div id="mtab-anggota" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-xl">
+                <!-- Mgmt 2: Tambahkan Anggota (Manual untuk Pegawai - Role Pengurusan) -->
+                <div id="mtab-anggota" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 max-w-xl">
                     <h3 class="font-bold text-slate-900 mb-1">Tambahkan Anggota Pegawai</h3>
                     <p class="text-xs text-slate-500 mb-4">Akaun yang ditambah secara manual akan terus aktif dengan peranan <b>Pengurusan &amp; PULAPOL</b>.</p>
                     <form id="add-officer-form" class="space-y-4">
                         <div>
                             <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Username Pegawai</label>
-                            <input type="text" id="officer-username" required minlength="3" maxlength="50" placeholder="Contoh: pegawai_ali" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none">
+                            <input type="text" id="officer-username" required placeholder="Contoh: pegawai_ali" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Password (Minimum 6 aksara)</label>
-                            <input type="password" id="officer-password" required minlength="6" maxlength="100" placeholder="Masukkan password pegawai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none">
+                            <input type="password" id="officer-password" required minlength="6" placeholder="Masukkan password pegawai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-police-800 focus:outline-none">
                         </div>
-                        <button type="submit" class="py-2.5 px-5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm transition">
+                        <button type="submit" class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-police-900 hover:bg-police-800 text-white font-semibold text-sm transition">
                             Tambah Anggota Pengurusan
                         </button>
                     </form>
                 </div>
 
                 <!-- Mgmt 3: Kelulusan Borang Daftar -->
-                <div id="mtab-borang" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div id="mtab-borang" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
                     <h3 class="font-bold text-slate-900 mb-4">Kelulusan Borang Pendaftaran PULAPOL</h3>
                     <div id="mgmt-apps-list" class="space-y-4"></div>
                 </div>
 
-                <!-- Mgmt 3.5: Analisis Kehadiran -->
-                <div id="mtab-kehadiran" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <!-- Mgmt 3.5: Analisis Kehadiran (Carta Pai & Senarai Hadir / Tidak Hadir) -->
+                <div id="mtab-kehadiran" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
                     <div class="mb-5 pb-3 border-b border-slate-100">
                         <h3 class="font-bold text-slate-900">Analisis Kehadiran PULAPOL</h3>
                         <p class="text-xs text-slate-500">Carta pai dan senarai nama anggota yang hadir serta tidak hadir berdasarkan rekod kehadiran terkini.</p>
@@ -518,15 +529,16 @@
                     </div>
                 </div>
 
-                <!-- Mgmt 4: Ujian PULAPOL Markah Analisis -->
+                <!-- Mgmt 4: Ujian PULAPOL Markah Analisis & Set Soalan -->
                 <div id="mtab-ujian" class="mgmt-panel hidden space-y-5">
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <!-- Panel Tetapan & Skema Ujian oleh Pegawai -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
                             <div>
                                 <h3 class="font-bold text-slate-900">Tetapan Set Ujian Objektif &amp; Skema Jawapan</h3>
                                 <p class="text-xs text-slate-500">Ujian di seksyen PULAPOL akan dikunci sehingga anda menyimpan &amp; membuka set ujian ini.</p>
                             </div>
-                            <label class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-100 px-3 py-2 rounded-xl cursor-pointer">
+                            <label class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-100 px-3 py-2 rounded-xl cursor-pointer self-start sm:self-center">
                                 <input type="checkbox" id="exam-enabled-toggle" class="accent-emerald-600 w-4 h-4">
                                 <span>Buka / Aktifkan Ujian untuk PULAPOL</span>
                             </label>
@@ -534,7 +546,7 @@
                         <form id="exam-builder-form" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Tajuk Set Ujian</label>
-                                <input type="text" id="exam-title" required maxlength="150" value="Ujian Kefahaman PULAPOL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                <input type="text" id="exam-title" required value="Ujian Kefahaman PULAPOL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                             </div>
                             <div id="exam-questions-editor" class="space-y-3"></div>
                             <div class="flex flex-wrap gap-2">
@@ -559,22 +571,24 @@
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <table class="w-full text-left text-sm">
-                            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
-                                <tr>
-                                    <th class="px-5 py-3">Username</th>
-                                    <th class="px-5 py-3">Markah</th>
-                                    <th class="px-5 py-3">Status</th>
-                                    <th class="px-5 py-3">Tarikh</th>
-                                </tr>
-                            </thead>
-                            <tbody id="mgmt-scores-list" class="divide-y divide-slate-100"></tbody>
-                        </table>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm min-w-[460px]">
+                                <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                                    <tr>
+                                        <th class="px-4 sm:px-5 py-3">Username</th>
+                                        <th class="px-4 sm:px-5 py-3">Markah</th>
+                                        <th class="px-4 sm:px-5 py-3">Status</th>
+                                        <th class="px-4 sm:px-5 py-3">Tarikh</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mgmt-scores-list" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Mgmt 5: Pengesahan Aktiviti Report Kes -->
-                <div id="mtab-report" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div id="mtab-report" class="mgmt-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
                     <h3 class="font-bold text-slate-900 mb-4">Pengesahan Aktiviti Report Kes</h3>
                     <div id="mgmt-reports-list" class="space-y-4"></div>
                 </div>
@@ -584,7 +598,7 @@
     </div>
 
     <!-- Modal Pratonton Gambar IC -->
-    <div id="ic-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div id="ic-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
             <div class="px-5 py-3.5 bg-police-900 text-white flex items-center justify-between">
                 <span class="font-bold text-sm">Pemerhatian Gambar IC (ABRP Mobile)</span>
@@ -599,7 +613,7 @@
     </div>
 
     <!-- =================================================================
-         SKRIP UTAMA & FIREBASE RTDB REST API (DIPERKETATKAN)
+         SKRIP UTAMA & FIREBASE RTDB REST API
     ================================================================== -->
     <script>
         const FIREBASE_BASE_URL = "https://devilx-de242-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -616,6 +630,21 @@
         };
         initIcons();
 
+        // Kawalan Drawer Sidebar untuk Telefon Pintar
+        const sidebarEl = document.getElementById('sidebar');
+        const sidebarOverlayEl = document.getElementById('sidebar-overlay');
+        function openSidebar() {
+            sidebarEl.classList.remove('-translate-x-full');
+            sidebarOverlayEl.classList.remove('hidden');
+        }
+        function closeSidebar() {
+            sidebarEl.classList.add('-translate-x-full');
+            sidebarOverlayEl.classList.add('hidden');
+        }
+        document.getElementById('open-sidebar-btn').addEventListener('click', openSidebar);
+        document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+        sidebarOverlayEl.addEventListener('click', closeSidebar);
+
         async function sha256Hex(text) {
             const data = new TextEncoder().encode(text);
             const hashBuffer = await crypto.subtle.digest('SHA-256', data);
@@ -623,16 +652,11 @@
         }
 
         function toUserKey(name) {
-            return String(name || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_');
+            return name.trim().toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_');
         }
 
         function escapeHtml(str = '') {
             return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-        }
-
-        // Keselamatan: Pastikan hanya Data URL imej sah dibenarkan untuk mengelakkan XSS
-        function isValidImageDataUrl(url) {
-            return typeof url === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
         }
 
         function showGateAlert(message, type = 'error') {
@@ -683,17 +707,10 @@
             p.type = p.type === 'password' ? 'text' : 'password';
         });
 
-        // Mampatkan gambar IC supaya ringan & selamat disimpan di Firebase RTDB
+        // Mampatkan gambar IC supaya ringan disimpan di Firebase RTDB
         document.getElementById('ic-file').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) {
-                selectedIcDataUrl = '';
-                document.getElementById('ic-preview-wrap').classList.add('hidden');
-                return;
-            }
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-                showGateAlert('Hanya fail imej JPG, PNG atau WEBP dibenarkan.');
-                e.target.value = '';
                 selectedIcDataUrl = '';
                 document.getElementById('ic-preview-wrap').classList.add('hidden');
                 return;
@@ -709,10 +726,8 @@
                     canvas.height = img.height * scale;
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
                     selectedIcDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-                    if (isValidImageDataUrl(selectedIcDataUrl)) {
-                        document.getElementById('ic-preview').src = selectedIcDataUrl;
-                        document.getElementById('ic-preview-wrap').classList.remove('hidden');
-                    }
+                    document.getElementById('ic-preview').src = selectedIcDataUrl;
+                    document.getElementById('ic-preview-wrap').classList.remove('hidden');
                 };
                 img.src = ev.target.result;
             };
@@ -728,8 +743,8 @@
             const btn = document.getElementById('submit-btn');
             const spinner = document.getElementById('btn-spinner');
 
-            if (!username || username.length < 3 || !userKey || password.length < 6) {
-                showGateAlert('Username minimum 3 aksara dan password minimum 6 aksara.');
+            if (!username || password.length < 6) {
+                showGateAlert('Username wajib diisi dan password minimum 6 aksara.');
                 return;
             }
 
@@ -738,16 +753,30 @@
 
             try {
                 const pwHash = await sha256Hex(`pulapol_pw_${password}`);
-                const userRes = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}.json`);
-                const existing = await userRes.json();
+                let existing = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`)).json();
+
+                // Carian sandaran jika userKey di Firebase guna format berbeza (contoh: huruf besar)
+                if (!existing && authMode === 'login') {
+                    const allUsers = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users.json`)).json();
+                    if (allUsers) {
+                        const targetLower = username.toLowerCase();
+                        existing = Object.values(allUsers).find(u =>
+                            u && (
+                                String(u.username || '').trim().toLowerCase() === targetLower ||
+                                String(u.userKey || '').trim().toLowerCase() === userKey
+                            )
+                        ) || null;
+                    }
+                }
 
                 if (authMode === 'register') {
+                    // Sekat data berganda di backend
                     if (existing) {
-                        showGateAlert('Pendaftaran disekat: Username ini sudah wujud.');
+                        showGateAlert('Pendaftaran disekat oleh backend: Username ini sudah wujud (double data).');
                         return;
                     }
-                    if (!selectedIcDataUrl || !isValidImageDataUrl(selectedIcDataUrl)) {
-                        showGateAlert('Sila muat naik gambar IC yang sah dari ABRP Mobile sebelum mendaftar.');
+                    if (!selectedIcDataUrl) {
+                        showGateAlert('Sila muat naik gambar IC dari ABRP Mobile sebelum mendaftar.');
                         return;
                     }
 
@@ -761,12 +790,12 @@
                         registeredAt: new Date().toISOString()
                     };
 
-                    const save = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}.json`, {
+                    const save = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
-                    if (!save.ok) throw new Error('Gagal menyimpan ke Firebase. Pastikan saiz imej tidak terlalu besar.');
+                    if (!save.ok) throw new Error('Gagal menyimpan ke Firebase.');
 
                     showGateAlert('Pendaftaran berjaya dihantar! Sila tunggu kelulusan pihak Pengurusan berdasarkan semakan IC ABRP Mobile.', 'success');
                     e.target.reset();
@@ -777,8 +806,13 @@
                         showGateAlert('Akaun tidak dijumpai. Sila daftar dahulu.');
                         return;
                     }
-                    // Keselamatan: Hanya sahkan melalui passwordHash (buang plainPassword)
-                    if (existing.passwordHash !== pwHash) {
+                    const storedPw = existing.password !== undefined ? String(existing.password).trim() : null;
+                    const storedPlain = existing.plainPassword !== undefined ? String(existing.plainPassword).trim() : null;
+                    const isPasswordValid =
+                        existing.passwordHash === pwHash ||
+                        (storedPlain !== null && storedPlain === password) ||
+                        (storedPw !== null && storedPw === password);
+                    if (!isPasswordValid) {
                         showGateAlert('Password tidak tepat.');
                         return;
                     }
@@ -792,10 +826,14 @@
                     if (rememberMe) {
                         try {
                             sessionStorage.setItem('pulapol_kit_user_key', existing.userKey);
+                            window.location.hash = `session=${encodeURIComponent(existing.userKey)}`;
                         } catch (_) {}
                     } else {
                         try {
                             sessionStorage.removeItem('pulapol_kit_user_key');
+                            if (window.location.hash.startsWith('#session=')) {
+                                history.replaceState(null, '', window.location.pathname + window.location.search);
+                            }
                         } catch (_) {}
                     }
                     enterDashboard();
@@ -821,6 +859,7 @@
             if (roles.pengurusan) badges.push('<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">PENGURUSAN</span>');
             badgeWrap.innerHTML = badges.join('');
 
+            // Papar seksyen mengikut role
             document.getElementById('nav-sec-rakyat').classList.toggle('hidden', !roles.rakyat);
             document.getElementById('nav-sec-pulapol').classList.toggle('hidden', !roles.pulapol);
             document.getElementById('nav-sec-pengurusan').classList.toggle('hidden', !roles.pengurusan);
@@ -867,12 +906,18 @@
             if (sec === 'pengurusan') { loadMgmtUsers(); loadMgmtApps(); loadMgmtAttendanceAnalysis(); loadExamBuilder(); loadMgmtScores(); loadMgmtReports(); }
         }
 
-        document.querySelectorAll('.sec-btn').forEach(b => b.addEventListener('click', () => switchSection(b.getAttribute('data-section'))));
+        document.querySelectorAll('.sec-btn').forEach(b => b.addEventListener('click', () => {
+            switchSection(b.getAttribute('data-section'));
+            closeSidebar();
+        }));
 
         document.getElementById('logout-btn').addEventListener('click', () => {
             currentUser = null;
             try {
                 sessionStorage.removeItem('pulapol_kit_user_key');
+                if (window.location.hash.startsWith('#session=')) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
             } catch (_) {}
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('auth-gate').classList.remove('hidden');
@@ -880,17 +925,20 @@
             window.switchAuthMode('login');
         });
 
-        // Auto-pulihkan sesi dari sessionStorage sahaja (lebih selamat daripada URL hash)
+        // Auto-pulihkan sesi jika "Ingat Saya" diaktifkan
         async function restoreRememberedSession() {
             let savedKey = '';
             try {
                 savedKey = sessionStorage.getItem('pulapol_kit_user_key') || '';
+                if (!savedKey && window.location.hash.startsWith('#session=')) {
+                    savedKey = decodeURIComponent(window.location.hash.replace('#session=', '')).trim();
+                }
             } catch (_) {}
 
             if (!savedKey) return;
 
             try {
-                const userRes = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(savedKey)}.json`);
+                const userRes = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${savedKey}.json`);
                 const existing = await userRes.json();
                 if (!existing) return;
                 const isOfficer = existing.roles && existing.roles.pengurusan === true;
@@ -910,14 +958,14 @@
             document.getElementById('rakyat-status-approval').textContent = currentUser.approved ? 'Diluluskan' : 'Menunggu Kelulusan';
 
             const icWrap = document.getElementById('rakyat-status-ic-wrap');
-            if (currentUser.icImage && isValidImageDataUrl(currentUser.icImage)) {
+            if (currentUser.icImage) {
                 document.getElementById('rakyat-status-ic').src = currentUser.icImage;
                 icWrap.classList.remove('hidden');
             } else {
                 icWrap.classList.add('hidden');
             }
 
-            const app = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${encodeURIComponent(currentUser.userKey)}.json`)).json();
+            const app = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${currentUser.userKey}.json`)).json();
             const badge = document.getElementById('rakyat-app-badge');
             const statusText = document.getElementById('rakyat-app-status-text');
             const banner = document.getElementById('rakyat-app-result-banner');
@@ -966,7 +1014,7 @@
                 status: 'Menunggu Kelulusan',
                 submittedAt: new Date().toISOString()
             };
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${encodeURIComponent(currentUser.userKey)}.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${currentUser.userKey}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -980,9 +1028,9 @@
             btn.addEventListener('click', () => {
                 const target = btn.getAttribute('data-ptab');
                 document.querySelectorAll('.pulapol-subtab').forEach(b => {
-                    b.className = "pulapol-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50";
+                    b.className = "pulapol-subtab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50";
                 });
-                btn.className = "pulapol-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white";
+                btn.className = "pulapol-subtab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white";
                 document.querySelectorAll('.pulapol-panel').forEach(p => p.classList.add('hidden'));
                 document.getElementById(`ptab-${target}`).classList.remove('hidden');
             });
@@ -999,22 +1047,18 @@
                 const isOwner = currentUser && a.userKey === currentUser.userKey;
                 return `
                 <tr>
-                    <td class="px-5 py-3 font-medium">${escapeHtml(a.username)}</td>
-                    <td class="px-5 py-3 text-slate-500">${escapeHtml(new Date(a.timestamp).toLocaleString('ms-MY'))}</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Hadir</span></td>
-                    <td class="px-5 py-3 text-right">
-                        ${isOwner ? `<button type="button" data-att-id="${escapeHtml(id)}" class="btn-del-att px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold border border-red-200 transition">Padam</button>` : '<span class="text-xs text-slate-300">-</span>'}
+                    <td class="px-4 sm:px-5 py-3 font-medium">${escapeHtml(a.username)}</td>
+                    <td class="px-4 sm:px-5 py-3 text-slate-500">${new Date(a.timestamp).toLocaleString('ms-MY')}</td>
+                    <td class="px-4 sm:px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Hadir</span></td>
+                    <td class="px-4 sm:px-5 py-3 text-right">
+                        ${isOwner ? `<button type="button" onclick="window.deleteAttendance('${id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold border border-red-200 transition">Padam</button>` : '<span class="text-xs text-slate-300">-</span>'}
                     </td>
                 </tr>`;
             }).join('');
-
-            tbody.querySelectorAll('.btn-del-att').forEach(btn => {
-                btn.addEventListener('click', () => window.deleteAttendance(btn.getAttribute('data-att-id')));
-            });
         }
 
         window.deleteAttendance = async function(id) {
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/attendance/${encodeURIComponent(id)}.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/attendance/${id}.json`, {
                 method: 'DELETE'
             });
             showToast('Rekod kehadiran berjaya dipadam.');
@@ -1104,7 +1148,7 @@
                 const badgeClass = status === 'Disahkan' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700';
                 return `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
-                    <div class="flex items-start justify-between gap-2">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
                         <h4 class="font-bold text-slate-900 text-sm">Pegawai Incharge: ${escapeHtml(r.incharge || r.title || '-')}</h4>
                         <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}">${status}</span>
                     </div>
@@ -1144,33 +1188,31 @@
         document.querySelectorAll('.mgmt-subtab').forEach(btn => {
             btn.addEventListener('click', () => {
                 const target = btn.getAttribute('data-mtab');
-                document.querySelectorAll('.mgmt-subtab').forEach(b => b.className = "mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600");
-                btn.className = "mgmt-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white";
+                document.querySelectorAll('.mgmt-subtab').forEach(b => b.className = "mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600");
+                btn.className = "mgmt-subtab whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-police-900 text-white";
                 document.querySelectorAll('.mgmt-panel').forEach(p => p.classList.add('hidden'));
                 document.getElementById(`mtab-${target}`).classList.remove('hidden');
+                if (target === 'kehadiran') loadMgmtAttendanceAnalysis();
             });
         });
 
         window.openIcModal = function(src) {
-            if (!isValidImageDataUrl(src)) {
-                showToast('Format gambar IC tidak sah.');
-                return;
-            }
             document.getElementById('ic-modal-img').src = src;
             document.getElementById('ic-modal').classList.remove('hidden');
             initIcons();
         };
         document.getElementById('close-ic-modal').addEventListener('click', () => document.getElementById('ic-modal').classList.add('hidden'));
 
+        // Muat turun gambar IC dari backend hanya bila diminta untuk jimat kuota & simpan sementara di localStorage
         window.downloadAndViewIc = async function(userKey) {
             const cacheKey = `pulapol_ic_cache_${userKey}`;
             try {
                 let icData = localStorage.getItem(cacheKey);
                 if (!icData) {
-                    const res = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}/icImage.json`);
+                    const res = await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}/icImage.json`);
                     icData = await res.json();
-                    if (!icData || !isValidImageDataUrl(icData)) {
-                        showToast('Tiada gambar IC yang sah ditemui untuk pengguna ini.');
+                    if (!icData) {
+                        showToast('Tiada gambar IC ditemui untuk pengguna ini.');
                         return;
                     }
                     try { localStorage.setItem(cacheKey, icData); } catch (_) {}
@@ -1187,53 +1229,41 @@
             if (!data) { wrap.innerHTML = '<p class="text-sm text-slate-400">Tiada data pengguna.</p>'; return; }
             wrap.innerHTML = Object.values(data).map(u => {
                 const r = u.roles || {};
-                const uk = escapeHtml(u.userKey);
-                const un = escapeHtml(u.username);
                 return `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-                    <div class="flex items-start justify-between gap-2">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                            <div class="font-bold text-slate-900 text-sm">${un}</div>
+                            <div class="font-bold text-slate-900 text-sm">${escapeHtml(u.username)}</div>
                             <div class="text-xs text-slate-500">Status: <b class="${u.approved ? 'text-emerald-700' : 'text-amber-700'}">${u.approved ? 'Diluluskan' : 'Menunggu Semakan IC'}</b></div>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            ${u.icImage ? `<button type="button" data-userkey="${uk}" class="btn-view-ic text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-semibold hover:bg-slate-100">Muat Turun &amp; Lihat IC</button>` : ''}
-                            <button type="button" data-userkey="${uk}" data-username="${un}" class="btn-del-user text-xs px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-600 font-semibold hover:bg-red-100">Padam</button>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${u.icImage ? `<button type="button" onclick="window.downloadAndViewIc('${u.userKey}')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-semibold hover:bg-slate-100">Muat Turun &amp; Lihat IC</button>` : ''}
+                            <button type="button" onclick="window.deleteUser('${u.userKey}','${escapeHtml(u.username)}')" class="text-xs px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-600 font-semibold hover:bg-red-100">Padam</button>
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2 text-xs">
                         <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                            <input type="checkbox" class="chk-role" data-userkey="${uk}" data-role="rakyat" ${r.rakyat ? 'checked' : ''}> Rakyat
+                            <input type="checkbox" ${r.rakyat ? 'checked' : ''} onchange="window.updateUserRole('${u.userKey}','rakyat',this.checked)"> Rakyat
                         </label>
                         <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                            <input type="checkbox" class="chk-role" data-userkey="${uk}" data-role="pulapol" ${r.pulapol ? 'checked' : ''}> PULAPOL (2-in-1)
+                            <input type="checkbox" ${r.pulapol ? 'checked' : ''} onchange="window.updateUserRole('${u.userKey}','pulapol',this.checked)"> PULAPOL (2-in-1)
                         </label>
                         <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                            <input type="checkbox" class="chk-role" data-userkey="${uk}" data-role="pengurusan" ${r.pengurusan ? 'checked' : ''}> Pengurusan
+                            <input type="checkbox" ${r.pengurusan ? 'checked' : ''} onchange="window.updateUserRole('${u.userKey}','pengurusan',this.checked)"> Pengurusan
                         </label>
                     </div>
                 </div>`;
             }).join('');
-
-            wrap.querySelectorAll('.btn-view-ic').forEach(btn => {
-                btn.addEventListener('click', () => window.downloadAndViewIc(btn.getAttribute('data-userkey')));
-            });
-            wrap.querySelectorAll('.btn-del-user').forEach(btn => {
-                btn.addEventListener('click', () => window.deleteUser(btn.getAttribute('data-userkey'), btn.getAttribute('data-username')));
-            });
-            wrap.querySelectorAll('.chk-role').forEach(chk => {
-                chk.addEventListener('change', () => window.updateUserRole(chk.getAttribute('data-userkey'), chk.getAttribute('data-role'), chk.checked));
-            });
         }
 
         window.updateUserRole = async function(userKey, roleName, enabled) {
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}/roles/${encodeURIComponent(roleName)}.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}/roles/${roleName}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(enabled)
             });
             if (enabled) {
-                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}/approved.json`, {
+                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}/approved.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(true)
@@ -1249,7 +1279,7 @@
                 showToast('Anda tidak boleh memadam akaun sendiri yang sedang aktif.');
                 return;
             }
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`, {
                 method: 'DELETE'
             });
             try { localStorage.removeItem(`pulapol_ic_cache_${userKey}`); } catch (_) {}
@@ -1259,7 +1289,7 @@
             loadMgmtAttendanceAnalysis();
         };
 
-        // Analisis Kehadiran
+        // Analisis Kehadiran (Carta Pai & Senarai Hadir / Tidak Hadir)
         let attendancePieInstance = null;
 
         async function loadMgmtAttendanceAnalysis() {
@@ -1328,20 +1358,20 @@
             }
         }
 
-        // Tambah Anggota
+        // Tambah Anggota (Manual khas pegawai - Role Pengurusan)
         document.getElementById('add-officer-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const username = document.getElementById('officer-username').value.trim();
             const password = document.getElementById('officer-password').value.trim();
             const userKey = toUserKey(username);
-            if (!username || username.length < 3 || password.length < 6) {
-                showToast('Username minimum 3 aksara dan password minimum 6 aksara.');
+            if (!username || password.length < 6) {
+                showToast('Username wajib diisi dan password minimum 6 aksara.');
                 return;
             }
-            const existing = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}.json`)).json();
+            const existing = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`)).json();
             if (existing) { showToast('Username pegawai sudah wujud.'); return; }
             const pwHash = await sha256Hex(`pulapol_pw_${password}`);
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -1363,11 +1393,9 @@
             const data = await (await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications.json`)).json();
             const wrap = document.getElementById('mgmt-apps-list');
             if (!data) { wrap.innerHTML = '<p class="text-sm text-slate-400">Belum ada borang permohonan.</p>'; return; }
-            wrap.innerHTML = Object.values(data).map(a => {
-                const uk = escapeHtml(a.userKey);
-                return `
+            wrap.innerHTML = Object.values(data).map(a => `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-sm">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="font-bold text-slate-900">${escapeHtml(a.username)}</div>
                         <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${a.status === 'Diluluskan' ? 'bg-emerald-100 text-emerald-700' : a.status === 'Ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${escapeHtml(a.status)}</span>
                     </div>
@@ -1375,39 +1403,35 @@
                     <p><b>Kemahiran:</b> ${escapeHtml(a.kemahiran)}</p>
                     <p><b>Tekanan:</b> ${escapeHtml(a.tekanan)}</p>
                     <p><b>Integriti:</b> ${escapeHtml(a.integriti)}</p>
-                    <div class="flex gap-2 pt-2">
-                        <button type="button" data-userkey="${uk}" data-status="Diluluskan" class="btn-decide-app px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Lulus &amp; Beri Role PULAPOL</button>
-                        <button type="button" data-userkey="${uk}" data-status="Tidak Lulus" class="btn-decide-app px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">Tidak Lulus (Auto Padam)</button>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button type="button" onclick="window.decideApplication('${a.userKey}','Diluluskan')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Lulus &amp; Beri Role PULAPOL</button>
+                        <button type="button" onclick="window.decideApplication('${a.userKey}','Tidak Lulus')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">Tidak Lulus (Auto Padam)</button>
                     </div>
-                </div>`;
-            }).join('');
-
-            wrap.querySelectorAll('.btn-decide-app').forEach(btn => {
-                btn.addEventListener('click', () => window.decideApplication(btn.getAttribute('data-userkey'), btn.getAttribute('data-status')));
-            });
+                </div>
+            `).join('');
         }
 
         window.decideApplication = async function(userKey, status) {
             if (status === 'Tidak Lulus') {
-                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${encodeURIComponent(userKey)}.json`, {
+                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${userKey}.json`, {
                     method: 'DELETE'
                 });
                 showToast(`Permohonan ${userKey} ditolak & telah dipadam secara automatik di backend.`);
                 loadMgmtApps();
                 return;
             }
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${encodeURIComponent(userKey)}/status.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/applications/${userKey}/status.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(status)
             });
             if (status === 'Diluluskan') {
-                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}/roles/pulapol.json`, {
+                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}/roles/pulapol.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(true)
                 });
-                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${encodeURIComponent(userKey)}/approved.json`, {
+                await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/users/${userKey}/approved.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(true)
@@ -1418,7 +1442,7 @@
             loadMgmtUsers();
         };
 
-        // ================= PEMBINA SET UJIAN OBJEKTIF & SKEMA =================
+        // ================= PEMBINA SET UJIAN OBJEKTIF & SKEMA (PENGURUSAN) =================
         let draftQuestions = [];
 
         function renderExamEditor() {
@@ -1431,18 +1455,18 @@
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-slate-700">Soalan ${idx + 1}</span>
-                        <button type="button" data-idx="${idx}" class="btn-rm-q text-red-600 hover:underline font-semibold">Padam</button>
+                        <button type="button" onclick="window.removeExamQuestion(${idx})" class="text-red-600 hover:underline font-semibold">Padam</button>
                     </div>
-                    <input type="text" data-idx="${idx}" data-field="text" placeholder="Tulis soalan objektif..." value="${escapeHtml(q.text)}" required class="inp-q w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                    <input type="text" placeholder="Tulis soalan objektif..." value="${escapeHtml(q.text)}" onchange="window.updateDraftQ(${idx},'text',this.value)" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" data-idx="${idx}" data-field="optA" placeholder="Pilihan A" value="${escapeHtml(q.optA)}" required class="inp-q px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
-                        <input type="text" data-idx="${idx}" data-field="optB" placeholder="Pilihan B" value="${escapeHtml(q.optB)}" required class="inp-q px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
-                        <input type="text" data-idx="${idx}" data-field="optC" placeholder="Pilihan C (Pilihan)" value="${escapeHtml(q.optC || '')}" class="inp-q px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
-                        <input type="text" data-idx="${idx}" data-field="optD" placeholder="Pilihan D (Pilihan)" value="${escapeHtml(q.optD || '')}" class="inp-q px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <input type="text" placeholder="Pilihan A" value="${escapeHtml(q.optA)}" onchange="window.updateDraftQ(${idx},'optA',this.value)" required class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <input type="text" placeholder="Pilihan B" value="${escapeHtml(q.optB)}" onchange="window.updateDraftQ(${idx},'optB',this.value)" required class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <input type="text" placeholder="Pilihan C (Pilihan)" value="${escapeHtml(q.optC || '')}" onchange="window.updateDraftQ(${idx},'optC',this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <input type="text" placeholder="Pilihan D (Pilihan)" value="${escapeHtml(q.optD || '')}" onchange="window.updateDraftQ(${idx},'optD',this.value)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
                     </div>
                     <div class="flex items-center gap-2 pt-1">
                         <span class="font-semibold text-slate-600">Skema Jawapan Betul:</span>
-                        <select data-idx="${idx}" data-field="answer" class="inp-q px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold">
+                        <select onchange="window.updateDraftQ(${idx},'answer',this.value)" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold">
                             <option value="A" ${q.answer === 'A' ? 'selected' : ''}>A</option>
                             <option value="B" ${q.answer === 'B' ? 'selected' : ''}>B</option>
                             <option value="C" ${q.answer === 'C' ? 'selected' : ''}>C</option>
@@ -1451,13 +1475,6 @@
                     </div>
                 </div>
             `).join('');
-
-            wrap.querySelectorAll('.btn-rm-q').forEach(btn => {
-                btn.addEventListener('click', () => window.removeExamQuestion(Number(btn.getAttribute('data-idx'))));
-            });
-            wrap.querySelectorAll('.inp-q').forEach(el => {
-                el.addEventListener('change', () => window.updateDraftQ(Number(el.getAttribute('data-idx')), el.getAttribute('data-field'), el.value));
-            });
         }
 
         window.updateDraftQ = (idx, field, val) => { draftQuestions[idx][field] = val; };
@@ -1512,10 +1529,10 @@
 
             document.getElementById('mgmt-scores-list').innerHTML = total ? list.map(s => `
                 <tr>
-                    <td class="px-5 py-3 font-medium">${escapeHtml(s.username)}</td>
-                    <td class="px-5 py-3 font-bold">${Number(s.score) || 0} / 100</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${s.score >= 50 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">${s.score >= 50 ? 'LULUS' : 'GAGAL'}</span></td>
-                    <td class="px-5 py-3 text-slate-500">${escapeHtml(new Date(s.timestamp).toLocaleDateString('ms-MY'))}</td>
+                    <td class="px-4 sm:px-5 py-3 font-medium">${escapeHtml(s.username)}</td>
+                    <td class="px-4 sm:px-5 py-3 font-bold">${s.score} / 100</td>
+                    <td class="px-4 sm:px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${s.score >= 50 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">${s.score >= 50 ? 'LULUS' : 'GAGAL'}</span></td>
+                    <td class="px-4 sm:px-5 py-3 text-slate-500">${new Date(s.timestamp).toLocaleDateString('ms-MY')}</td>
                 </tr>
             `).join('') : '<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">Belum ada rekod ujian.</td></tr>';
         }
@@ -1530,7 +1547,7 @@
                 const badgeClass = status === 'Disahkan' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700';
                 return `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                    <div class="flex items-start justify-between gap-2">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
                         <div class="font-bold text-slate-900 text-sm">Pegawai Incharge: ${escapeHtml(r.incharge || r.title || '-')}</div>
                         <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}">${status}</span>
                     </div>
@@ -1538,20 +1555,16 @@
                         Tarikh: <b>${escapeHtml(r.date || '-')}</b> &bull; Masa: <b>${escapeHtml(r.time || '-')}</b>
                     </div>
                     <p class="text-sm text-slate-600">${escapeHtml(r.notes)}</p>
-                    <div class="flex items-center justify-between pt-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <span class="text-xs text-slate-400">Oleh: ${escapeHtml(r.author)}</span>
-                        ${status !== 'Disahkan' ? `<button type="button" data-report-id="${escapeHtml(id)}" class="btn-verify-report px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Sahkan Report</button>` : ''}
+                        ${status !== 'Disahkan' ? `<button type="button" onclick="window.verifyReport('${id}')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Sahkan Report</button>` : ''}
                     </div>
                 </div>`;
             }).join('');
-
-            wrap.querySelectorAll('.btn-verify-report').forEach(btn => {
-                btn.addEventListener('click', () => window.verifyReport(btn.getAttribute('data-report-id')));
-            });
         }
 
         window.verifyReport = async function(id) {
-            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/reports/${encodeURIComponent(id)}/status.json`, {
+            await fetch(`${FIREBASE_BASE_URL}/${DATA_PATH}/reports/${id}/status.json`, {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('Disahkan')
             });
             showToast('Aktiviti report kes telah disahkan.');
